@@ -1,6 +1,4 @@
-# Muon - ICU
-
-## ICU in Chromium and Node
+# ICU in Chromium and Node
 
 This page describes the current state of ICU as of Chromium56 and Chromium57.
 
@@ -13,14 +11,14 @@ The deps can be found in:
 If you built without any changes, you'd get a lot of duplicate defined symbols.
 We therefore do some changes to build config in Chromium and Chromium's deps.
 
-## Patches
+# Patches
 Changes to Chromium directly, and changes to deps of Chromium are maintained in separate patch files. 
 
 Of particular interest here are:  
 For changes to Chromium: [electron/patches/master_patch.patch](https://github.com/brave/muon/blob/master/patches/master_patch.patch)  
 For changes to Chromium's ICU dep: [electron/patches/third_party/icu/filter.patch](https://github.com/brave/muon/blob/master/patches/third_party/icu/filter.patch)
 
-## Changes in the patch files
+# Changes in the patch files
 
 The first patch has many changes outside of ICU, but you can search in the patch for `icu` for the changes relating to ICU.  The second patch is only related to the ICU dep of Chromium so it only has ICU changes in it.
 
@@ -33,7 +31,7 @@ The changes in the `third_party/icu/filter.patch` file makes the default ICU dep
 
 The changes in the `electron/patches/master_patch.patch` for standalone executables removes the `third_party/icu:icu` dep and instead uses the icu_chrome dep.   
 
-## Summary
+# Summary
 
 `third_party/icu:icu_chrome` is for standalone executables in muon.  It depends on config icu_config_chrome (which uses a static library), and deps: icu18n_chrome, and icuuc_chrome.
 
